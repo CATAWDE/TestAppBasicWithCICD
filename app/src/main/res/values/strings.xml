@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">My Application</string>
+    <string name="click_here_text">Click Here</string>
+    <string name="button_one">ButtonOne</string>
+    <string name="button_two">Button Two</string>
+    <string name="start_new_activity">StartNewActivity</string>
+</resources>

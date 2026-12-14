@@ -1,0 +1,37 @@
+name: Android CI Pipeline
+
+# 1. Trigger: When should this run?
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+# 2. Jobs: What tasks should the server perform?
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest # Spins up a free Linux virtual machine
+
+    steps:
+      # Step A: Download your code onto the virtual machine
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Step B: Set up Java (required for Gradle/Android)
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      # Step C: Grant permission to run Gradle
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      # Step D: Run your automated unit tests
+      - name: Run Unit Tests
+        run: ./gradlew testDebugUnitTest
+
+      # Step E: Build the debug APK
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug
