@@ -35,3 +35,9 @@ jobs:
       # Step E: Build the debug APK
       - name: Build Debug APK
         run: ./gradlew assembleDebug
+      # Step F: Save the APK so you can download it
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
