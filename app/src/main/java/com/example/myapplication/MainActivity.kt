@@ -48,6 +48,7 @@ class MainActivity : AppCompatActivity() {
 
         setContentView(R.layout.activity_main)
 
+
         val toolbar = findViewById< Toolbar>(R.id.myToolbar)
         toolbar.setBackgroundColor(Color.CYAN)
         tvButton = findViewById<Button>(R.id.buttonOne)
