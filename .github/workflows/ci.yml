@@ -3,9 +3,9 @@ name: Android CI Pipeline
 # 1. Trigger: When should this run?
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "master" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "master" ]
 
 # 2. Jobs: What tasks should the server perform?
 jobs:
